@@ -1,14 +1,368 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Parte de mi</title>
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=Mea+Culpa&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Hola mundo</h1>
-        <p>Mi primera página diseñada desde cero.</p>
-    </header>
+    <!-- PRIMERA PANTALLA: Portada -->
+    <section class="portada" id="inicio">
+        <!-- Nuevo encabezado superior estilo póster de cine -->
+        <div class="encabezado-portada">
+            <span class="credito-cursiva">Protagonistas</span>
+            <p class="credito-mayus">TÚ Y YO, SIEMPRE</p>
+        </div>
+
+        <div class="arco-imagen">
+            <img src="img/portada.jpg" alt="Paisaje verde de bosque">
+        </div>
+        <div class="contenido-superpuesto">
+            <h1>Te adoro</h1>
+            <p>hasta el fin</p>
+        </div>
+    </section>
+
+    <!-- SEGUNDA PANTALLA: Sección que entra desde el costado al bajar -->
+    <section class="seccion-historia">
+        <div class="recuadro-lateral">
+            <div class="columna-foto">
+                <img src="img/ventana.jpg" alt="Paisaje natural">
+            </div>
+            <div class="columna-texto">
+                <h2>Fue fortuna conocerte</h2>
+                <p>Me siento agradecida de cada momento vivido a tu lado. Cada paso y cada enseñanza obtenida de la vida mientras estuve agarrada de tu mano ¡Eres de las cosas más lindas que he conocido! Nuestra historia está en mi corazón...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Script para mover el recuadro al ritmo del scroll -->
+    <script>
+        const seccion = document.querySelector('.seccion-historia');
+        const recuadro = document.querySelector('.recuadro-lateral');
+
+        function animarConScroll() {
+            const rect = seccion.getBoundingClientRect();
+            const altoVentana = window.innerHeight;
+
+            let progreso = (altoVentana - rect.top) / (altoVentana * 0.75);
+
+            if (rect.bottom < altoVentana * 0.45) {
+                progreso = rect.bottom / (altoVentana * 0.45);
+            }
+
+            progreso = Math.max(0, Math.min(1, progreso));
+
+            const desplazamiento = (1 - progreso) * -100;
+
+            recuadro.style.transform = `translateX(${desplazamiento}%)`;
+            recuadro.style.opacity = progreso;
+        }
+
+        window.addEventListener('scroll', animarConScroll);
+        animarConScroll();
+    </script>
+
+
+    <!-- TERCERA PANTALLA: Tres videos verticales en columna -->
+    <section class="seccion-videos">
+        <div class="contenedor-videos">
+            <div class="tarjeta-video">
+                <video autoplay muted loop playsinline>
+                    <source src="img/cumpleeee.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="tarjeta-video">
+                <video autoplay muted loop playsinline>
+                    <source src="img/despuesderendir.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="tarjeta-video">
+                <video autoplay muted loop playsinline>
+                    <source src="img/sacandodiente.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Opcional: texto sutil centrado encima de los tres videos -->
+        <div class="texto-sobre-video">
+            <h2>Cada instante</h2>
+        </div>
+    </section>
+
+    <!-- CUARTA PANTALLA: Sección minimalista solo texto -->
+    <section class="seccion-texto">
+        <div class="contenedor-texto">
+            <span class="subtitulo-superior">NUESTRA HISTORIA</span>
+            <h2>EN CADA RINCÓN</h2>
+            <div class="linea-divisoria"></div>
+
+            <p>Eres mi refugio natural, un espacio donde el tiempo parece detenerse y todo vuelve a cobrar sentido con calma.</p>
+
+            <p>Cada paso compartido, cada charla y cada paisaje forman parte de nuestro camino.</p>
+
+            <!-- Opcional: si la quieres 100% solo texto como dijiste, puedes borrar esta línea del botón -->
+        </div>
+    </section>
+
+    <!-- QUINTA PANTALLA: Collage editorial de 10 fotos -->
+    <section class="seccion-collage">
+        <div class="grilla-collage">
+            <!-- Fila 1 (1 + 2 + 1 + 2 = 6 columnas) -->
+            <div class="foto-collage"><img src="img/chichafest.jpg" alt="Recuerdo 1"></div>
+            <div class="foto-collage c2"><img src="img/cumplee.jpg" alt="Recuerdo 2"></div>
+            <div class="foto-collage"><img src="img/felicesviajeeeee.jpg" alt="Recuerdo 3"></div>
+            <div class="foto-collage c2"><img src="img/cuteay.jpg" alt="Recuerdo 4"></div>
+
+            <!-- Fila 2 (2 + 3 + 1 = 6 columnas) -->
+            <div class="foto-collage c2"><img src="img/cococho.jpg" alt="Recuerdo 5"></div>
+            <div class="foto-collage c3"><img src="img/cabildoposandoah.jpg" alt="Recuerdo 6"></div>
+            <div class="foto-collage"><img src="img/nosotroscutes.jpg" alt="Recuerdo 7"></div>
+
+            <!-- Fila 3 (2 + 2 + 2 = 6 columnas) -->
+            <div class="foto-collage c2"><img src="img/nosotroscutes.jpg" alt="Recuerdo 8"></div>
+            <div class="foto-collage c2"><img src="img/guapotes.jpg" alt="Recuerdo 9"></div>
+            <div class="foto-collage c2"><img src="img/fotoespejoaah.jpg" alt="Recuerdo 10"></div>
+        </div>
+    </section>
+
+    <!-- NUEVA PANTALLA INTERMEDIA (Entre Quinta y Sexta): Tríptico de 3 arcos -->
+    <section class="seccion-tres-arcos">
+        <div class="meta-arcos-arriba">
+            <span>CAPÍTULO ETERNO · 2026</span>
+            <span class="simbolo-orbital">✧ ✦ ✧</span>
+            <span>NUESTRO REFUGIO</span>
+        </div>
+
+        <div class="contenedor-triptico">
+            <div class="arco-ventana arco-izq">
+                <img src="img/recuterelindouuu.jpg" alt="">
+            </div>
+            <div class="arco-ventana arco-centro">
+                <img src="img/recuterelindouuu.jpg" alt="">
+            </div>
+            <div class="arco-ventana arco-der">
+                <img src="img/recuterelindouuu.jpg" alt="">
+            </div>
+
+            <h2 class="titulo-sobre-arcos">Eternidad</h2>
+        </div>
+
+        <div class="meta-arcos-abajo">
+            <div class="linea-fina-arcos"></div>
+            <p>DONDE SEA QUE VAYAMOS, SIEMPRE SERÁ NUESTRO HOGAR</p>
+        </div>
+    </section>
+
+
+    <!-- SEXTA PANTALLA: Continuación del collage (mitad fotos, mitad texto) -->
+    <section class="seccion-collage-texto">
+        <div class="mitad-fotos">
+            <div class="foto-collage"><img src="img/comidaa1.jpg" alt="Comida 1"></div>
+            <div class="foto-collage"><img src="img/comidaa2.jpg" alt="Comida 2"></div>
+            <div class="foto-collage ancho-mitad"><img src="img/panchitos.jpg" alt="Comida 3"></div>
+        </div>
+
+        <div class="mitad-escritura">
+            <div class="bloque-texto-superior">
+                <span class="subtitulo-superior">NO OLVIDEMOS LAS COMIDAS</span>
+                <h2>Siempre se disfruta comer contigo</h2>
+                <div class="linea-divisoria-izq"></div>
+                <p>Desde las salidas más bonitas y planeadas hasta las más espontáneas siempre hubo comida rica, algunas que no tienen tan buena pinta (como el de los panchos), pero todas siempre llenando el estómago y el corazón.</p>
+            </div>
+
+            <div class="fotos-debajo-texto">
+                <div class="foto-collage"><img src="img/comidaa4.jpg" alt="Comida 4"></div>
+                <div class="foto-collage"><img src="img/comidaaa5.jpg" alt="Comida 5"></div>
+            </div>
+        </div>
+    </section>
+    <!-- SÉPTIMA PANTALLA: Tarjeta con borde de encaje sobre fondo oscuro -->
+    <section class="seccion-encaje">
+        <div class="tarjeta-blonda">
+            <h2 class="nombres-caligrafia">Tú & Yo</h2>
+        </div>
+        <p class="texto-bajo-tarjeta">CADA DÍA A TU LADO<br>ES MI LUGAR FAVORITO</p>
+    </section>
+
+    <!-- OCTAVA PANTALLA: Fondo rosa suave + Espejo vintage con foto -->
+    <section class="seccion-espejo">
+        <div class="contenedor-espejo">
+            <img src="img/aaw.jpg" alt="Nosotros" class="foto-dentro-espejo">
+            <!-- Si guardas un marco dorado transparente en img/marco-espejo.png, descomenta la línea de abajo: -->
+            <!-- <img src="img/marco-espejo.png" alt="" class="marco-dorado-png"> -->
+        </div>
+
+        <div class="dedicatoria-espejo">
+            <p>AL MIRAR HACIA ATRÁS Y VER TODO LO QUE COMPARTIMOS, SOLO PUEDO SENTIR GRATITUD POR TENERTE EN MI VIDA. GRACIAS POR SER MI COMPAÑÍA, MI CALMA Y MI ALEGRÍA DE TODOS LOS DÍAS.</p>
+            <p class="sub-firma">POR MUCHOS MÁS MOMENTOS JUNTOS</p>
+            <span class="firma-caligrafia">Te adoro</span>
+        </div>
+    </section>
+<!-- SECCIÓN INTERMEDIA (Entre Octava y Novena): Carta dentro de marco ornamental -->
+    <section class="seccion-carta-marco">
+        <div class="contenedor-carta-ornamental">
+            <!-- Imagen del marco ornamental -->
+            <img src="img/palabras.jpg" alt="Marco ornamental" class="imagen-marco-palabras">
+
+            <!-- Texto centrado en el interior del marco -->
+            <div class="contenido-carta">
+                <h2 class="titulo-carta">Para ti</h2>
+                <p>Amor, no hay nada más que podría desear que tu felicidad, la misma felicidad que me brindas a mi cada día.</p>
+                <p>Gracias por cada abrazo, por acompañarme en cada paso y por hacerme sentir que, mientras estemos juntos, siempre estoy en casa.</p>
+                <p>Te amo desde los comienzos de nuestro amor, y quiero amarte toda la vida.</p>
+                <span class="firma-carta">Con todo mi amor</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOVENA PANTALLA: Composición de Polaroid y postal inclinada + cierre -->
+    <section class="seccion-sobre">
+        <div class="composicion-recuerdos">
+            <div class="postal-inclinada">
+                <span class="firma-postal">Para siempre</span>
+                <p>NUESTRO RECUERDO</p>
+                <p>2026</p>
+            </div>
+
+            <div class="foto-polaroid">
+                <img src="img/coquetos.jpg" alt="Recuerdo en Polaroid">
+            </div>
+        </div>
+
+    </section>
+    <!-- DÉCIMA PANTALLA: Díptico de cine (Arriba: marco PNG / Abajo: créditos de amor) -->
+<!-- DÉCIMA PANTALLA: Video enmarcado en el centro + créditos rodando a los costados -->
+    <section class="seccion-video-enmarcado">
+        <div class="escena-final-unificada">
+            
+            <!-- COSTADO IZQUIERDO: Créditos de amor -->
+            <div class="columna-creditos">
+                <div class="pista-scroll-creditos">
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Mi lugar seguro</span>
+                        <p class="credito-mayus">DONDE SIEMPRE QUIERO VOLVER</p>
+                    </div>
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Tu risa</span>
+                        <p class="credito-mayus">LA MEJOR MELODÍA DE MIS DÍAS</p>
+                    </div>
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Cada abrazo</span>
+                        <p class="credito-mayus">EL REFUGIO QUE LO CURA TODO</p>
+                    </div>
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Nuestras charlas</span>
+                        <p class="credito-mayus">HORAS QUE PASAN COMO SEGUNDOS</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTRO: Video único con tu marco PNG adelante -->
+            <div class="contenedor-marco-video">
+               <video id="video-final" class="video-enmarcado" autoplay loop playsinline>
+                    <source src="img/recodosoooh-comprimido.mp4" type="video/mp4">
+                </video>
+
+                <div class="textos-marco">
+                    <h2 class="titulo-marco-arriba">Te amo</h2>
+                    <span class="titulo-marco-abajo">Tú & Yo</span>
+                </div>
+
+                <img src="img/marcoooaa.png" alt="Marco decorativo" class="marco-png-adelante">
+            </div>
+
+            <!-- COSTADO DERECHO: Créditos de amor -->
+            <div class="columna-creditos">
+                <div class="pista-scroll-creditos">
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Tu mirada</span>
+                        <p class="credito-mayus">LA LUZ QUE ILUMINA TODO</p>
+                    </div>
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Complicidad</span>
+                        <p class="credito-mayus">ENTENDERNOS SIN DECIR PALABRAS</p>
+                    </div>
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Aventura</span>
+                        <p class="credito-mayus">CAMINAR DE LA MANO SIN MIEDO</p>
+                    </div>
+                    <div class="bloque-credito">
+                        <span class="credito-cursiva">Por siempre</span>
+                        <p class="credito-mayus">LO MÁS LINDO QUE ME PASÓ</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <a href="#inicio" class="boton-volver-final">Volver arriba</a>
+    </section>
+
+    <!-- MÚSICA DE FONDO -->
+    <audio id="musica-fondo" loop preload="auto">
+        <source src="img/Naoko Gushima - Madoromi (Sub. Español-Romaji-日本語) - Alex LR.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Botón flotante minimalista en la esquina inferior derecha -->
+    <button id="boton-musica" class="btn-musica" aria-label="Reproducir o pausar música">
+        <span id="icono-musica">♪</span>
+        <span id="texto-musica">Música</span>
+    </button>
+
+    <script>
+        const musica = document.getElementById('musica-fondo');
+        const btnMusica = document.getElementById('boton-musica');
+        const textoMusica = document.getElementById('texto-musica');
+        let sonando = false;
+
+        musica.volume = 0.45; // Volumen suave al 45% para que no aturda
+
+        function actualizarBoton() {
+            if (sonando) {
+                btnMusica.classList.add('sonando');
+                textoMusica.textContent = 'Pausar';
+            } else {
+                btnMusica.classList.remove('sonando');
+                textoMusica.textContent = 'Música';
+            }
+        }
+
+        // Al hacer clic en el botón, prende o apaga
+        btnMusica.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (sonando) {
+                musica.pause();
+                sonando = false;
+            } else {
+                musica.play();
+                sonando = true;
+            }
+            actualizarBoton();
+        });
+
+        // Intenta iniciar automáticamente al primer clic o toque en cualquier parte de la página
+        function iniciarPrimerToque() {
+            if (!sonando) {
+                musica.play().then(() => {
+                    sonando = true;
+                    actualizarBoton();
+                }).catch(() => {});
+            }
+            document.removeEventListener('click', iniciarPrimerToque);
+            document.removeEventListener('touchstart', iniciarPrimerToque);
+        }
+
+        document.addEventListener('click', iniciarPrimerToque);
+        document.addEventListener('touchstart', iniciarPrimerToque);
+    </script>
 </body>
 </html>
